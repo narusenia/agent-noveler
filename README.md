@@ -168,7 +168,6 @@ bash harness/scripts/install.sh ~/novels [文体パック]   # 文体パック�
 ```
 
 - 役ごとに誰に頼むか（Claudeのサブエージェント、herdrのペインのagy、OpenCodeなど）とモデルは、`.agents/roles.toml`で決めます。既定はすべてClaude Codeのサブエージェントです。
-- `agy -p`（printモード）は、ほかのエージェントやスクリプトから呼ぶと利用規約に触れることがあります。既定では、どの道具も呼びません。規約を自分で確かめたうえで使う場合だけ、`roles.toml`の`[agy] allow_print`を`true`にしてください。
 - 添削モード: `roles.toml`の`[mode] write`を`"human"`にすると、本文を書く役（writer・planner）は使われず、見る役は本文を書き換えません。校正の直しは書斎の指摘ファイルに赤として積まれるので、書斎で一つずつ採るか決め、「適用」で本文に入れます。
 - 文体パック: ジャンルに固有の書き方と見方は文体パックに分けてあります。既定の**general**（ジャンルを問わない最小のもの）と、**light-novel**（ライトノベル・Web小説向け）があります。中身と作り方は[harness/packs/README.md](harness/packs/README.md)にあります。
 

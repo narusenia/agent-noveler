@@ -3,7 +3,7 @@
 
   role.py <役> [--work 作品のフォルダ] [--field runner|model|fallback.runner|fallback.model]
   role.py --list [--work 作品のフォルダ]
-  role.py --setting agy.allow_print [--work 作品のフォルダ]   役でない設定を引く（true/false は小文字で出す）
+  role.py --setting mode.flow [--work 作品のフォルダ]   役でない設定を引く（true/false は小文字で出す）
 
 既定は .agents/roles.toml。--work を渡すと、その作品の roles.toml の項目で上書きする。
 役でも手伝いでもない名前は [defaults] を返す。

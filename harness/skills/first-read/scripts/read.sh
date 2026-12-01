@@ -3,7 +3,7 @@
 # 使い方: read.sh carbon|flash 出力ファイル 章ファイル...
 #   carbon: opencodeのgoogle/gemini-4-carbon（巻を通す重い読み。FIRST_READ_MODELで変更）
 #   flash : herdrの隣のペインで動くagyのgemini-3.8-flash-medium（章ごとの軽い読み。FIRST_READ_FLASH_MODELで変更）。
-#           herdrの中から呼ぶ（HERDR_ENV=1）。agy -p は使わない。
+#           herdrの外（HERDR_ENV≠1）ではagy -p で読む。
 set -euo pipefail
 
 [ $# -ge 3 ] || { echo "usage: read.sh carbon|flash OUTPUT_FILE CHAPTER_FILE..." >&2; exit 2; }
@@ -28,9 +28,7 @@ case $route in
       -m "${FIRST_READ_MODEL:-$(python3 "$here/../../scripts/role.py" first-read-heavy --field model)}" --file book.txt "$prompt") >"$out" ;;
   flash)
     if [ "${HERDR_ENV:-}" != 1 ]; then
-      # herdrの外では、roles.tomlの[agy] allow_print = trueのときだけagy -p で読む
-      [ "$(python3 "$here/../../scripts/role.py" --setting agy.allow_print)" = true ] ||
-        { echo "not running inside herdr. Restart inside herdr, or set [agy] allow_print = true in roles.toml" >&2; exit 3; }
+      # herdrの外ではagy -p で読む
       (cd "$work" && agy --sandbox --disable-slash-commands \
         --model "${FIRST_READ_FLASH_MODEL:-$(python3 "$here/../../scripts/role.py" first-read-light --field model)}" \
         -p "このフォルダの book.txt が本文です。$prompt") >"$out"

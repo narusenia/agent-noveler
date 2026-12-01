@@ -5,7 +5,7 @@
 #   役割は.agents/agents/ の名前（planner, writer）。名前は作業ごとに一つ（例: mywork-vol1-03-writer）。
 #   同じ名前のagy が生きていれば、その会話に続けて送る（直しの往復）。
 # 報告は.hand/<名前>.md に書かせ、終わったらその中身を出す。
-# agy -p（裏で動かすprint モード）は使わない。対話のagy をherdr で動かす。
+# 対話のagy をherdr で動かす。herdrの外ではrunners/agy-print.sh（agy -p）を使う。
 set -euo pipefail
 
 [ $# -eq 3 ] || { echo "usage: hand.sh <role> <name> <request-file|->" >&2; exit 2; }

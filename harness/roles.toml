@@ -5,7 +5,7 @@
 # 担い手（runner）は次の四つ。
 #   claude    — メインの会話（Claude Code）のサブエージェント。Agentツールで.agents/agents/<役>.mdを呼ぶ
 #   agy       — herdrの隣のペインで対話で動くagy（Antigravity）。スキルherdr-agyのhand.shが送る。herdrの中でだけ動く
-#   agy-print — agy -p（printモード）で一度ずつ答えさせる。herdrが無くても動く。下の[agy] allow_print = trueのときだけ使える
+#   agy-print — agy -p（printモード）で一度ずつ答えさせる。herdrが無くても動く
 #   opencode  — OpenCode（API課金）。.agents/scripts/runners/opencode.shが送る
 # メインの会話をCodexやpiで動かすときも、この設定はそのまま使える（どちらもAGENTS.mdと.agents/skills/を読む）。
 # ただし、役をCodexやpiに頼む担い手（codex・pi）はまだ無い。claudeの役は、そのツールが手順書.agents/agents/<役>.mdを読んで自分で担う。
@@ -31,12 +31,6 @@ flow = "standard"
 # first-readは、ここに書いたパックの初見読者の人物像を使う。空にすると汎用の人物像になる。
 [style]
 pack = "general"
-
-# agy -p（printモード）を使ってよいか。agy -pを他のエージェントやスクリプトから呼ぶと、利用規約に触れることがある。
-# 既定はfalseで、どの道具もagy -pを呼ばない。規約を自分で確かめたうえで、自分の責任でtrueにする。
-# trueにすると、担い手agy-print、sparの相手のagy、herdrの外でのfirst-readの軽い読みが使える。
-[agy]
-allow_print = false
 
 # 役でない手伝い。sparは書きながらの壁打ち、first-readは初見読み。
 [helpers.spar]

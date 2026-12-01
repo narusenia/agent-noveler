@@ -1,6 +1,6 @@
 ---
 name: herdr-agy
-description: roles.toml で planner と writer の担い手を agy（Gemini）にしたときの呼び方。メインの会話（Claude Code）が herdr の中で動いているとき、隣のペインに agy を役割つきで起動して依頼を渡し、終わるまで待って報告を受け取る。章のカード作り・執筆・改稿を頼むときに使う。agy -p（裏で動かす print モード）は使わない。
+description: roles.toml で planner と writer の担い手を agy（Gemini）にしたときの呼び方。メインの会話（Claude Code）が herdr の中で動いているとき、隣のペインに agy を役割つきで起動して依頼を渡し、終わるまで待って報告を受け取る。章のカード作り・執筆・改稿を頼むときに使う。herdr の外では担い手 agy-print（agy -p）を使う。
 ---
 
 # herdr-agy
@@ -9,7 +9,7 @@ description: roles.toml で planner と writer の担い手を agy（Gemini）�
 
 ## 前提
 
-- メインの会話が herdr の中で動いていること（`HERDR_ENV=1`）。外で動いているときは、作者に herdr の中で Claude Code を起動し直してもらう。agy -p での代わりはしない。
+- メインの会話が herdr の中で動いていること（`HERDR_ENV=1`）。外で動いているときは、作者に herdr の中で Claude Code を起動し直してもらうか、`roles.toml` の担い手を `agy-print`（agy -p）にする。
 - agy は `.agents/agents/<役割>.md` を `--agent <役割>` で読む。役割の手順を依頼文に書き写さない。
 
 ## 使い方

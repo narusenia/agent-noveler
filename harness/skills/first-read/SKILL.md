@@ -62,5 +62,5 @@ bash .agents/skills/first-read/scripts/read.sh flash <作品>/plot/reader/<巻>-
 - 二人の報告は読み手の感想なので、本文の直しの根拠にするときは、引用された箇所を本文で確かめる。
 - 重い読みの報告ファイル（`plot/reader/`）はコミットしてよい。
 - どちらの経路も、束を入れた空の一時フォルダで動かす（agy は `--sandbox`）。作品のフォルダで直接 opencode や agy を起動しない。
-- 軽い読みは agy -p を使わず、herdr のペインで対話の agy を動かす。メインの会話が herdr の外にいるときは、作者に herdr の中で起動し直してもらう。読み終えたペインはスクリプトが閉じる。
+- 軽い読みは、herdr の中ではペインで対話の agy を動かし、外では agy -p で読む。読み終えたペインはスクリプトが閉じる。
 - `agy` のサンドボックス内から `read.sh` を呼んで `operation not permitted` になるときは、サンドボックス外での実行に切り替える。

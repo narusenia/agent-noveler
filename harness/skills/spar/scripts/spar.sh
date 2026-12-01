@@ -47,9 +47,6 @@ case $route in
     claude -p --tools "" --model "${SPAR_MODEL:-$(python3 "$here/../../scripts/role.py" spar --field model)}" "${conv[@]}" --output-format json "$msg" |
       python3 -c 'import json,sys; print(json.load(sys.stdin)["result"].rstrip())' ;;
   agy)
-    # roles.tomlの[agy] allow_print = trueのときだけ（agy -p を他のエージェントから呼ぶと規約に触れることがある）
-    [ "$(python3 "$here/../../scripts/role.py" --setting agy.allow_print)" = true ] ||
-      { echo "the agy route of spar is allowed only when [agy] allow_print = true in roles.toml" >&2; exit 5; }
     conv=(); [ -n "$id" ] && conv=(--conversation "$id")
     out=$(agy --sandbox --disable-slash-commands --model "${SPAR_MODEL:-gemini-3.8-flash-medium}" \
       ${conv[@]+"${conv[@]}"} --output-format json -p "$msg")
@@ -57,6 +54,6 @@ case $route in
     printf '%s' "$out" | python3 -c 'import json,sys; print(json.load(sys.stdin)["response"].rstrip())' ;;
   carbon)
     opencode run --session "$id" -m "${SPAR_MODEL:-google/gemini-4-carbon}" "$msg" 2>/dev/null ;;
-  *) echo "route must be claude, carbon or agy (agy only with allow_print = true): ${route}" >&2; exit 2 ;;
+  *) echo "route must be claude, carbon or agy: ${route}" >&2; exit 2 ;;
 esac
 printf '%s\n%s\n' "$route" "$id" >"$state"
